@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apple-style UI demo</title>
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="apple.css">
+<style>
+  /* The brand: change these three and the whole page re-tints. */
+  :root { --accent: #1a7f5a; --on-accent: #ffffff; --accent-ink: #14694a; }
+  @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --accent: #2fd48f; --on-accent: #06140e; --accent-ink: #2fd48f; } }
+  .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tab .ic, .tab-add .ic { width: 24px; height: 24px; }
+  .side-link .ic { width: 18px; height: 18px; color: var(--accent-ink); }
+  .side-link.current .ic { color: var(--on-accent); }
+</style>
+</head>
+<body>
+<aside class="sidebar" aria-label="Sections">
+  <p class="side-label">Main</p>
+  <a class="side-link current" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Home</a>
+  <a class="side-link" href="#"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>Settings</a>
+</aside>
+
+<main class="page has-tabbar with-sidebar">
+  <h1>Settings</h1>
+
+  <a class="profile-card" href="#">
+    <span class="profile-avatar" aria-hidden="true">A</span>
+    <span style="flex:1;min-width:0"><span class="profile-name">Acme Clinic</span><br><span class="profile-sub">Name, logo and colour</span></span>
+    <span class="row-chev" aria-hidden="true"></span>
+  </a>
+
+  <div class="group">
+    <ul class="group-list has-icons">
+      <li><a class="row" href="#"><span class="row-icon blue"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/></svg></span>
+        <span class="row-text"><span class="row-label">Cloud storage</span></span><span class="row-value good">Connected</span><span class="row-chev"></span></a></li>
+      <li><a class="row" href="#"><span class="row-icon purple"><svg class="ic" viewBox="0 0 24 24"><path d="M10 3.5l1.6 4.4L16 9.5l-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/></svg></span>
+        <span class="row-text"><span class="row-label">Smart reading</span></span><span class="row-value bad">Needs a key</span><span class="row-chev"></span></a></li>
+      <li><a class="row" href="#"><span class="row-icon orange"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="row-text"><span class="row-label">Finish setting up</span></span><span class="row-badge">3</span><span class="row-chev"></span></a></li>
+    </ul>
+    <p class="group-footer">Short footers only: say what a setting does, not how the whole system works.</p>
+  </div>
+
+  <div class="group">
+    <p class="group-header">Preferences</p>
+    <ul class="group-list">
+      <li class="row field-row"><label for="n">Name</label><input id="n" type="text" value="Acme Clinic"></li>
+      <li class="row field-row"><label for="d">Date</label><input id="d" type="date" value="2026-10-15"></li>
+      <li class="row field-row"><label for="p">Paid with</label><select id="p"><option>Company card</option><option>My own money</option></select></li>
+      <li class="row"><span class="row-text"><span class="row-label">Keep me signed in</span></span><input type="checkbox" checked aria-label="Keep me signed in"></li>
+    </ul>
+    <div class="group-actions"><button class="btn primary">Save</button><button class="btn">Cancel</button></div>
+  </div>
+
+  <nav class="segmented" aria-label="View"><a class="current" href="#">Receipt date</a><a href="#">Date submitted</a><a href="#">Merchant</a></nav>
+
+  <div class="group">
+    <ul class="group-list">
+      <li class="row"><span class="row-text"><span class="row-label">Approved</span><span class="row-sub">Olivia · 2026-10-15</span></span><span class="pill ok">Done</span></li>
+      <li><button class="row action" type="button"><span class="row-label">Read again</span></button></li>
+      <li><button class="row destructive center" type="button" data-confirm="Delete this?"><span class="row-label">Delete</span></button></li>
+    </ul>
+  </div>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <a class="tab current" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Home</span></a>
+  <a class="tab" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports</span></a>
+  <a class="tab" href="#"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/></svg><span>More</span></a>
+</nav>
+<a class="tab-add" href="#" aria-label="Add"><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M12 5v14M5 12h14"/></svg></a>
+<script src="tap-feedback.js"></script>
+</body>
+</html>
